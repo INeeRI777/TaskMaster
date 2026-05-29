@@ -23,7 +23,7 @@ namespace TaskMaster.ViewModels
         // --- Pola prywatne ---
         private TaskItem _selectedTask;
         private string _newTitle = string.Empty;
-        private string _newCategory = "Ogólne";
+        private string _newCategory = "General";
         private DateTime _newDueDate = DateTime.Today.AddDays(1);
         private Importance _newImportance = Importance.Medium;
 
