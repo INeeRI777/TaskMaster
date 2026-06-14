@@ -10,26 +10,15 @@ using TaskMaster.Services;
 
 namespace TaskMaster.ViewModels
 {
-    /// <summary>
-    /// Główny ViewModel aplikacji — łączy UI z logiką.
-    /// Implementuje INotifyPropertyChanged, aby WPF automatycznie
-    /// odświeżał widok przy każdej zmianie właściwości.
-    /// </summary>
     public class MainViewModel : INotifyPropertyChanged
     {
-        // --- Zależności (wstrzykiwane lub tworzone lokalnie) ---
         private readonly TaskRepository _repository;
-
-        // --- Pola prywatne ---
         private TaskItem _selectedTask;
         private string _newTitle = string.Empty;
-        private string _newCategory = "General";
+        private string _newCategory = string.Empty;
         private DateTime _newDueDate = DateTime.Today.AddDays(1);
         private Importance _newImportance = Importance.Medium;
 
-        // --- Właściwości publiczne (bindowane przez WPF) ---
-
-        /// <summary>Kolekcja obserwowalna — WPF aktualizuje listę automatycznie.</summary>
         public ObservableCollection<TaskItem> Tasks { get; } = new();
 
         public TaskItem SelectedTask
@@ -62,51 +51,49 @@ namespace TaskMaster.ViewModels
             set { _newImportance = value; OnPropertyChanged(); }
         }
 
-        // Dostarcza wartości enuma do ComboBoxów w XAML
         public Importance[] ImportanceLevels => (Importance[])Enum.GetValues(typeof(Importance));
 
-        // --- Komendy (przyciski w XAML) ---
+        public int CompletedCount => Tasks.Count(t => t.Status == WorkStatus.Done);
+
+        public double CompletionRate => Tasks.Count == 0
+            ? 0
+            : Math.Round(CompletedCount * 100.0 / Tasks.Count, 1);
+
         public ICommand AddTaskCommand { get; }
         public ICommand DeleteTaskCommand { get; }
         public ICommand ToggleDoneCommand { get; }
         public ICommand ExportCsvCommand { get; }
 
-        // --- Konstruktor ---
         public MainViewModel()
         {
             _repository = new TaskRepository();
-
-            // Wczytaj zadania z pliku i oblicz priorytety
             var loaded = _repository.LoadAll();
             PriorityCalculator.CalculateAll(loaded);
-
-            // Sortuj od najwyższego priorytetu
             foreach (var t in loaded.OrderByDescending(t => t.PriorityScore))
                 Tasks.Add(t);
 
-            // Przypisz komendy
             AddTaskCommand = new RelayCommand(_ => AddTask(), _ => CanAddTask());
             DeleteTaskCommand = new RelayCommand(_ => DeleteTask(), _ => SelectedTask != null);
             ToggleDoneCommand = new RelayCommand(_ => ToggleDone(), _ => SelectedTask != null);
             ExportCsvCommand = new RelayCommand(_ => ExportCsv());
         }
 
-        // --- Metody prywatne (logika) ---
-
         private bool CanAddTask() =>
             !string.IsNullOrWhiteSpace(NewTitle) && NewDueDate >= DateTime.Today;
 
         private void AddTask()
         {
-            var task = new TaskItem(NewTitle, NewDueDate, NewImportance, NewCategory);
+            var cat = string.IsNullOrWhiteSpace(NewCategory) ? "Ogólne" : NewCategory;
+            var task = new TaskItem(NewTitle, NewDueDate, NewImportance, cat);
             PriorityCalculator.Calculate(task);
             Tasks.Add(task);
             Save();
-
-            // Reset formularza
             NewTitle = string.Empty;
+            NewCategory = string.Empty;
             NewDueDate = DateTime.Today.AddDays(1);
             NewImportance = Importance.Medium;
+            OnPropertyChanged(nameof(CompletedCount));
+            OnPropertyChanged(nameof(CompletionRate));
         }
 
         private void DeleteTask()
@@ -115,6 +102,8 @@ namespace TaskMaster.ViewModels
             Tasks.Remove(SelectedTask);
             SelectedTask = null;
             Save();
+            OnPropertyChanged(nameof(CompletedCount));
+            OnPropertyChanged(nameof(CompletionRate));
         }
 
         private void ToggleDone()
@@ -123,10 +112,10 @@ namespace TaskMaster.ViewModels
             SelectedTask.Status = SelectedTask.Status == WorkStatus.Done
                 ? WorkStatus.ToDo
                 : WorkStatus.Done;
-
             PriorityCalculator.Calculate(SelectedTask);
-            OnPropertyChanged(nameof(Tasks));
             Save();
+            OnPropertyChanged(nameof(CompletedCount));
+            OnPropertyChanged(nameof(CompletionRate));
         }
 
         private void Save() => _repository.SaveAll(Tasks);
@@ -140,14 +129,11 @@ namespace TaskMaster.ViewModels
                 "Tytuł;Kategoria;Termin;Ważność;Status;Priorytet"
             };
             foreach (var t in Tasks)
-                lines.Add($"{t.Title};{t.Category};{t.DueDate:dd.MM.yyyy};{t.Importance};{t.Status};{t.PriorityScore}");
-
+                lines.Add($"{t.Title};{t.Category};{t.DueDate:dd.MM.yyyy};{t.Importance};{t.StatusLabel};{t.PriorityScore}");
             System.IO.File.WriteAllLines(path, lines, System.Text.Encoding.UTF8);
         }
 
-        // --- INotifyPropertyChanged ---
         public event PropertyChangedEventHandler PropertyChanged;
-
         protected void OnPropertyChanged([CallerMemberName] string name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }

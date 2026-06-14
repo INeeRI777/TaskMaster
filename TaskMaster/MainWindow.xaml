@@ -14,9 +14,6 @@
 
     <Window.Resources>
 
-        <!-- ═══════════════════════════════════════════
-             COLOR TOKENS
-        ═══════════════════════════════════════════ -->
         <SolidColorBrush x:Key="BgBase"       Color="#080B14"/>
         <SolidColorBrush x:Key="BgSurface"    Color="#0E1220"/>
         <SolidColorBrush x:Key="BgElevated"   Color="#141827"/>
@@ -32,9 +29,6 @@
         <SolidColorBrush x:Key="TextSecond"   Color="#7B83A8"/>
         <SolidColorBrush x:Key="TextMuted"    Color="#3D4566"/>
 
-        <!-- ═══════════════════════════════════════════
-             GRADIENTS
-        ═══════════════════════════════════════════ -->
         <LinearGradientBrush x:Key="AccentGrad" StartPoint="0,0" EndPoint="1,0">
             <GradientStop Color="#7C5CFC" Offset="0"/>
             <GradientStop Color="#22D3EE" Offset="1"/>
@@ -50,27 +44,24 @@
             <GradientStop Color="#0E1220" Offset="1"/>
         </LinearGradientBrush>
 
-        <!-- ═══════════════════════════════════════════
-             TYPOGRAPHY STYLES
-        ═══════════════════════════════════════════ -->
         <Style x:Key="TxtH1" TargetType="TextBlock">
-            <Setter Property="Foreground"  Value="{StaticResource TextPrimary}"/>
-            <Setter Property="FontSize"    Value="22"/>
-            <Setter Property="FontWeight"  Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize"   Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
         </Style>
 
         <Style x:Key="TxtCaption" TargetType="TextBlock">
-            <Setter Property="Foreground"  Value="{StaticResource TextSecond}"/>
-            <Setter Property="FontSize"    Value="11"/>
-            <Setter Property="FontWeight"  Value="Normal"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecond}"/>
+            <Setter Property="FontSize"   Value="11"/>
+            <Setter Property="FontWeight" Value="Normal"/>
         </Style>
 
         <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="Foreground"  Value="{StaticResource TextSecond}"/>
-            <Setter Property="FontSize"    Value="10"/>
-            <Setter Property="FontWeight"  Value="SemiBold"/>
-            <Setter Property="Margin"      Value="0,0,0,6"/>
-            <Setter Property="Opacity"     Value="0.85"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecond}"/>
+            <Setter Property="FontSize"   Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin"     Value="0,0,0,6"/>
+            <Setter Property="Opacity"    Value="0.85"/>
         </Style>
 
         <Style x:Key="Hint" TargetType="TextBlock">
@@ -79,18 +70,12 @@
             <Setter Property="Margin"     Value="0,3,0,14"/>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             SECTION DIVIDER
-        ═══════════════════════════════════════════ -->
         <Style x:Key="Divider" TargetType="Rectangle">
-            <Setter Property="Height"  Value="1"/>
-            <Setter Property="Fill"    Value="{StaticResource BorderSubtle}"/>
-            <Setter Property="Margin"  Value="0,4,0,20"/>
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Fill"   Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="Margin" Value="0,4,0,20"/>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             STAT CARD
-        ═══════════════════════════════════════════ -->
         <Style x:Key="StatCard" TargetType="Border">
             <Setter Property="Background"      Value="{StaticResource BgElevated}"/>
             <Setter Property="BorderBrush"     Value="{StaticResource BorderSubtle}"/>
@@ -99,9 +84,7 @@
             <Setter Property="Padding"         Value="14,10"/>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             TEXT BOX
-        ═══════════════════════════════════════════ -->
+        <!-- TextBox — bez custom template, tekst zawsze widoczny -->
         <Style TargetType="TextBox">
             <Setter Property="Background"      Value="{StaticResource BgInput}"/>
             <Setter Property="Foreground"      Value="{StaticResource TextPrimary}"/>
@@ -112,36 +95,9 @@
             <Setter Property="Padding"         Value="12,9"/>
             <Setter Property="FontSize"        Value="13"/>
             <Setter Property="Height"          Value="38"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="Root"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="8">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush"
-                                        Value="{StaticResource AccentViolet}"/>
-                                <Setter TargetName="Root" Property="Background" Value="#1F2440"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="BorderBrush" Value="#3A4070"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             DATE PICKER TEXT BOX
-        ═══════════════════════════════════════════ -->
         <Style TargetType="DatePickerTextBox">
             <Setter Property="Background"               Value="Transparent"/>
             <Setter Property="Foreground"               Value="{StaticResource TextPrimary}"/>
@@ -150,34 +106,8 @@
             <Setter Property="Padding"                  Value="0"/>
             <Setter Property="FontSize"                 Value="13"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="DatePickerTextBox">
-                        <Grid>
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="0"
-                                          VerticalAlignment="Center"/>
-                            <TextBlock x:Name="Watermark"
-                                       Text="dd.mm.yyyy"
-                                       Foreground="{StaticResource TextMuted}"
-                                       FontSize="13"
-                                       VerticalAlignment="Center"
-                                       IsHitTestVisible="False"
-                                       Visibility="Collapsed"/>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="Text" Value="">
-                                <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             DATE PICKER CALENDAR BUTTON
-        ═══════════════════════════════════════════ -->
         <Style x:Key="DatePickerCalendarButtonStyle" TargetType="Button">
             <Setter Property="Width"           Value="30"/>
             <Setter Property="Height"          Value="30"/>
@@ -189,11 +119,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd" Background="Transparent" CornerRadius="6">
-                            <TextBlock Text="&#x1F4C5;"
-                                       FontSize="13"
+                            <TextBlock Text="&#x1F4C5;" FontSize="13"
                                        HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       Opacity="0.5"/>
+                                       VerticalAlignment="Center" Opacity="0.5"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -205,9 +133,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             DATE PICKER
-        ═══════════════════════════════════════════ -->
         <Style TargetType="DatePicker">
             <Setter Property="Background"      Value="{StaticResource BgInput}"/>
             <Setter Property="Foreground"      Value="{StaticResource TextPrimary}"/>
@@ -232,8 +157,7 @@
                                 <DatePickerTextBox x:Name="PART_TextBox" Grid.Column="0" VerticalAlignment="Center"/>
                                 <Button x:Name="PART_Button" Grid.Column="1"
                                         Style="{StaticResource DatePickerCalendarButtonStyle}"/>
-                                <Popup x:Name="PART_Popup"
-                                       AllowsTransparency="True"
+                                <Popup x:Name="PART_Popup" AllowsTransparency="True"
                                        Placement="Bottom"
                                        PlacementTarget="{Binding ElementName=Root}"
                                        StaysOpen="False"/>
@@ -249,9 +173,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             COMBOBOX
-        ═══════════════════════════════════════════ -->
         <Geometry x:Key="ArrowDown">M 0 0 L 5 5 L 10 0 Z</Geometry>
 
         <Style x:Key="ComboBoxToggleButtonStyle" TargetType="ToggleButton">
@@ -270,8 +191,7 @@
                                     <ColumnDefinition Width="34"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Grid.Column="0" Background="Transparent"/>
-                                <Path x:Name="Arrow"
-                                      Grid.Column="1"
+                                <Path x:Name="Arrow" Grid.Column="1"
                                       Data="{StaticResource ArrowDown}"
                                       Fill="{StaticResource TextSecond}"
                                       Width="10" Height="5"
@@ -291,11 +211,11 @@
         </Style>
 
         <Style TargetType="ComboBoxItem">
-            <Setter Property="Background"  Value="{StaticResource BgInput}"/>
-            <Setter Property="Foreground"  Value="{StaticResource TextPrimary}"/>
-            <Setter Property="FontSize"    Value="13"/>
-            <Setter Property="Padding"     Value="14,9"/>
-            <Setter Property="Cursor"      Value="Hand"/>
+            <Setter Property="Background" Value="{StaticResource BgInput}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize"   Value="13"/>
+            <Setter Property="Padding"    Value="14,9"/>
+            <Setter Property="Cursor"     Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ComboBoxItem">
@@ -340,13 +260,11 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="34"/>
                                     </Grid.ColumnDefinitions>
-                                    <!-- Placeholder shown only when nothing is selected -->
                                     <TextBlock x:Name="Placeholder"
                                                Grid.Column="0"
-                                               Text="Select importance"
+                                               Text="Wybierz ważność"
                                                Foreground="{StaticResource TextMuted}"
-                                               FontSize="13"
-                                               Margin="12,0,0,0"
+                                               FontSize="13" Margin="12,0,0,0"
                                                VerticalAlignment="Center"
                                                IsHitTestVisible="False"
                                                Visibility="Collapsed"/>
@@ -357,8 +275,7 @@
                                                       Margin="12,0,0,0"
                                                       VerticalAlignment="Center"
                                                       IsHitTestVisible="False"/>
-                                    <Path x:Name="Arrow"
-                                          Grid.Column="1"
+                                    <Path x:Name="Arrow" Grid.Column="1"
                                           Data="{StaticResource ArrowDown}"
                                           Fill="{StaticResource TextSecond}"
                                           Width="10" Height="5"
@@ -370,21 +287,16 @@
                             </Border>
                             <ToggleButton x:Name="ToggleButton"
                                           Style="{StaticResource ComboBoxToggleButtonStyle}"
-                                          IsChecked="{Binding IsDropDownOpen,
-                                                      Mode=TwoWay,
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay,
                                                       RelativeSource={RelativeSource TemplatedParent}}"
                                           ClickMode="Press"/>
-                            <Popup x:Name="Popup"
-                                   Placement="Bottom"
+                            <Popup x:Name="Popup" Placement="Bottom"
                                    IsOpen="{TemplateBinding IsDropDownOpen}"
-                                   AllowsTransparency="True"
-                                   Focusable="False"
+                                   AllowsTransparency="True" Focusable="False"
                                    PopupAnimation="Fade">
                                 <Border Background="{StaticResource BgInput}"
                                         BorderBrush="{StaticResource BorderMid}"
-                                        BorderThickness="1"
-                                        CornerRadius="8"
-                                        Margin="0,4,0,0">
+                                        BorderThickness="1" CornerRadius="8" Margin="0,4,0,0">
                                     <Border.Effect>
                                         <DropShadowEffect BlurRadius="20" ShadowDepth="4"
                                                           Color="#000000" Opacity="0.5"/>
@@ -403,7 +315,6 @@
                                 <Setter TargetName="MainBorder" Property="BorderBrush" Value="{StaticResource AccentViolet}"/>
                                 <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource AccentViolet}"/>
                             </Trigger>
-                            <!-- Show placeholder only when nothing selected -->
                             <Trigger Property="SelectedIndex" Value="-1">
                                 <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
                             </Trigger>
@@ -416,11 +327,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             BUTTONS
-        ═══════════════════════════════════════════ -->
-
-        <!-- Primary violet gradient button -->
         <Style x:Key="BtnPrimary" TargetType="Button">
             <Setter Property="Foreground"      Value="#FFFFFF"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -432,16 +338,12 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root"
-                                Background="{StaticResource AccentGrad}"
-                                CornerRadius="9"
-                                Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Root" Background="{StaticResource AccentGrad}"
+                                CornerRadius="9" Padding="{TemplateBinding Padding}">
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="14" ShadowDepth="2"
-                                                  Color="#7C5CFC" Opacity="0.35"/>
+                                <DropShadowEffect BlurRadius="14" ShadowDepth="2" Color="#7C5CFC" Opacity="0.35"/>
                             </Border.Effect>
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -459,7 +361,6 @@
             </Setter>
         </Style>
 
-        <!-- Ghost / outline button -->
         <Style x:Key="BtnGhost" TargetType="Button">
             <Setter Property="Foreground"      Value="{StaticResource TextSecond}"/>
             <Setter Property="BorderThickness" Value="1"/>
@@ -471,14 +372,11 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root"
-                                Background="Transparent"
+                        <Border x:Name="Root" Background="Transparent"
                                 BorderBrush="{StaticResource BorderMid}"
-                                BorderThickness="1"
-                                CornerRadius="9"
+                                BorderThickness="1" CornerRadius="9"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -497,46 +395,6 @@
             </Setter>
         </Style>
 
-        <!-- Green button -->
-        <Style x:Key="BtnGreen" TargetType="Button">
-            <Setter Property="Foreground"      Value="#FFFFFF"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding"         Value="0,11"/>
-            <Setter Property="FontSize"        Value="13"/>
-            <Setter Property="FontWeight"      Value="SemiBold"/>
-            <Setter Property="Cursor"          Value="Hand"/>
-            <Setter Property="Height"          Value="42"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root"
-                                Background="{StaticResource GreenGrad}"
-                                CornerRadius="9"
-                                Padding="{TemplateBinding Padding}">
-                            <Border.Effect>
-                                <DropShadowEffect BlurRadius="12" ShadowDepth="2"
-                                                  Color="#10B981" Opacity="0.3"/>
-                            </Border.Effect>
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Root" Property="Opacity" Value="0.88"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Root" Property="Opacity" Value="0.7"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Root" Property="Opacity" Value="0.35"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Blue button -->
         <Style x:Key="BtnBlue" TargetType="Button">
             <Setter Property="Foreground"      Value="#FFFFFF"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -548,8 +406,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root" CornerRadius="9"
-                                Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Root" CornerRadius="9" Padding="{TemplateBinding Padding}">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#2563EB" Offset="0"/>
@@ -557,11 +414,9 @@
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="12" ShadowDepth="2"
-                                                  Color="#2563EB" Opacity="0.35"/>
+                                <DropShadowEffect BlurRadius="12" ShadowDepth="2" Color="#2563EB" Opacity="0.35"/>
                             </Border.Effect>
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -579,7 +434,6 @@
             </Setter>
         </Style>
 
-        <!-- Red / destructive button -->
         <Style x:Key="BtnRed" TargetType="Button">
             <Setter Property="Foreground"      Value="#FFFFFF"/>
             <Setter Property="BorderThickness" Value="0"/>
@@ -591,8 +445,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="Root" CornerRadius="9"
-                                Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Root" CornerRadius="9" Padding="{TemplateBinding Padding}">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#BE123C" Offset="0"/>
@@ -600,11 +453,9 @@
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Border.Effect>
-                                <DropShadowEffect BlurRadius="12" ShadowDepth="2"
-                                                  Color="#F43F5E" Opacity="0.35"/>
+                                <DropShadowEffect BlurRadius="12" ShadowDepth="2" Color="#F43F5E" Opacity="0.35"/>
                             </Border.Effect>
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -622,9 +473,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             LISTVIEW COLUMN HEADERS
-        ═══════════════════════════════════════════ -->
         <Style TargetType="GridViewColumnHeader">
             <Setter Property="Background"      Value="Transparent"/>
             <Setter Property="Foreground"      Value="{StaticResource TextMuted}"/>
@@ -636,15 +484,13 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="GridViewColumnHeader">
-                        <Border x:Name="Hdr"
-                                Background="Transparent"
+                        <Border x:Name="Hdr" Background="Transparent"
                                 BorderThickness="0,0,0,1"
                                 BorderBrush="{StaticResource BorderSubtle}"
                                 Padding="14,0">
                             <TextBlock Text="{TemplateBinding Content}"
                                        Foreground="{StaticResource TextMuted}"
-                                       FontSize="10"
-                                       FontWeight="SemiBold"
+                                       FontSize="10" FontWeight="SemiBold"
                                        VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -657,9 +503,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             LISTVIEW ROWS
-        ═══════════════════════════════════════════ -->
         <Style TargetType="ListViewItem">
             <Setter Property="Foreground"      Value="{StaticResource TextPrimary}"/>
             <Setter Property="FontSize"        Value="13"/>
@@ -694,9 +537,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             SCROLLBAR – thin modern rail
-        ═══════════════════════════════════════════ -->
         <Style TargetType="ScrollBar">
             <Setter Property="Width"      Value="6"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -709,9 +549,7 @@
                                     <Thumb>
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Border Background="#2A3050"
-                                                        CornerRadius="3"
-                                                        Margin="1"/>
+                                                <Border Background="#2A3050" CornerRadius="3" Margin="1"/>
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -723,9 +561,6 @@
             </Setter>
         </Style>
 
-        <!-- ═══════════════════════════════════════════
-             PROGRESS BAR – thin green rail
-        ═══════════════════════════════════════════ -->
         <Style x:Key="ProgressThin" TargetType="ProgressBar">
             <Setter Property="Height"          Value="4"/>
             <Setter Property="Background"      Value="{StaticResource BorderSubtle}"/>
@@ -733,11 +568,10 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ProgressBar">
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="2">
-                            <Border x:Name="PART_Indicator"
-                                    HorizontalAlignment="Left"
-                                    CornerRadius="2">
+                        <Grid x:Name="TemplateRoot">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="2"/>
+                            <Border x:Name="PART_Track" CornerRadius="2"/>
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2">
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                         <GradientStop Color="#059669" Offset="0"/>
@@ -745,7 +579,7 @@
                                     </LinearGradientBrush>
                                 </Border.Background>
                             </Border>
-                        </Border>
+                        </Grid>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -753,9 +587,6 @@
 
     </Window.Resources>
 
-    <!-- ═══════════════════════════════════════════════════════
-         ROOT LAYOUT
-    ═══════════════════════════════════════════════════════ -->
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -763,19 +594,16 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- ── HEADER BAR ─────────────────────────────────── -->
-        <Border Grid.Row="0"
-                Background="{StaticResource BgSurface}"
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="{StaticResource BgSurface}"
                 BorderBrush="{StaticResource BorderSubtle}"
-                BorderThickness="0,0,0,1"
-                Padding="24,0">
+                BorderThickness="0,0,0,1" Padding="24,0">
             <Grid Height="60">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="32" Height="32" CornerRadius="8" Margin="0,0,12,0">
                         <Border.Background>
@@ -792,25 +620,19 @@
                         <TextBlock Text="Smart priority management" Style="{StaticResource TxtCaption}" FontSize="10"/>
                     </StackPanel>
                 </StackPanel>
-
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#0D1526"
-                            BorderBrush="{StaticResource BorderSubtle}"
-                            BorderThickness="1"
-                            CornerRadius="20"
-                            Padding="12,5">
+                    <Border Background="#0D1526" BorderBrush="{StaticResource BorderSubtle}"
+                            BorderThickness="1" CornerRadius="20" Padding="12,5">
                         <TextBlock Text="v 1.0" Foreground="{StaticResource TextMuted}" FontSize="11"/>
                     </Border>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- ── STATS BAR ──────────────────────────────────── -->
-        <Border Grid.Row="1"
-                Background="{StaticResource BgSurface}"
+        <!-- STATS BAR -->
+        <Border Grid.Row="1" Background="{StaticResource BgSurface}"
                 BorderBrush="{StaticResource BorderSubtle}"
-                BorderThickness="0,0,0,1"
-                Padding="24,10">
+                BorderThickness="0,0,0,1" Padding="24,10">
             <StackPanel Orientation="Horizontal">
 
                 <Border Style="{StaticResource StatCard}" Margin="0,0,10,0" Width="160">
@@ -826,7 +648,7 @@
 
                 <Border Style="{StaticResource StatCard}" Margin="10,0" Width="160">
                     <StackPanel>
-                        <TextBlock Text="COMPLETED" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                        <TextBlock Text="UKOŃCZONE" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
                         <TextBlock Text="{Binding CompletedCount}"
                                    Foreground="{StaticResource AccentGreen}"
                                    FontSize="22" FontWeight="Bold"/>
@@ -838,13 +660,13 @@
                 <Border Style="{StaticResource StatCard}" Margin="10,0" Width="180">
                     <StackPanel>
                         <Grid Margin="0,0,0,6">
-                            <TextBlock Text="COMPLETION RATE" Style="{StaticResource FieldLabel}" Margin="0"/>
+                            <TextBlock Text="UKOŃCZONO %" Style="{StaticResource FieldLabel}" Margin="0"/>
                             <TextBlock Text="{Binding CompletionRate, StringFormat={}{0}%}"
                                        Foreground="{StaticResource AccentCyan}"
                                        FontSize="10" FontWeight="SemiBold"
                                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
                         </Grid>
-                        <ProgressBar Value="{Binding CompletionRate}"
+                        <ProgressBar Value="{Binding CompletionRate, Mode=OneWay}"
                                      Maximum="100"
                                      Style="{StaticResource ProgressThin}"/>
                     </StackPanel>
@@ -853,7 +675,7 @@
             </StackPanel>
         </Border>
 
-        <!-- ── MAIN CONTENT ───────────────────────────────── -->
+        <!-- MAIN CONTENT -->
         <Grid Grid.Row="2" Margin="20,18,20,18">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280"/>
@@ -861,17 +683,14 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ─── LEFT PANEL: NEW TASK FORM ──────────────── -->
-            <Border Grid.Column="0"
-                    Background="{StaticResource PanelGrad}"
+            <!-- LEFT PANEL -->
+            <Border Grid.Column="0" Background="{StaticResource PanelGrad}"
                     BorderBrush="{StaticResource BorderSubtle}"
-                    BorderThickness="1"
-                    CornerRadius="14">
+                    BorderThickness="1" CornerRadius="14">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="24" ShadowDepth="0" Color="#000000" Opacity="0.4"/>
                 </Border.Effect>
-                <ScrollViewer VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="20,22,20,22">
 
                         <Grid Margin="0,0,0,20">
@@ -882,30 +701,30 @@
                             <Border Grid.Column="0" Width="3" Background="{StaticResource AccentGrad}"
                                     CornerRadius="2" Margin="0,1,0,1"/>
                             <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                                <TextBlock Text="New Task"
+                                <TextBlock Text="Nowe Zadanie"
                                            Foreground="{StaticResource TextPrimary}"
                                            FontSize="14" FontWeight="SemiBold"/>
-                                <TextBlock Text="Fill in the fields below"
+                                <TextBlock Text="Wypełnij pola poniżej"
                                            Style="{StaticResource TxtCaption}"
                                            FontSize="10" Margin="0,2,0,0"/>
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock Text="TITLE" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="TYTUŁ" Style="{StaticResource FieldLabel}"/>
                         <TextBox Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}"
                                  Margin="0,0,0,4"/>
-                        <TextBlock Text="Give your task a clear name" Style="{StaticResource Hint}"/>
+                        <TextBlock Text="Podaj nazwę zadania" Style="{StaticResource Hint}"/>
 
-                        <TextBlock Text="CATEGORY" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="KATEGORIA" Style="{StaticResource FieldLabel}"/>
                         <TextBox Text="{Binding NewCategory, UpdateSourceTrigger=PropertyChanged}"
                                  Margin="0,0,0,4"/>
-                        <TextBlock Text="e.g. Work · Personal · Study" Style="{StaticResource Hint}"/>
+                        <TextBlock Text="np. Praca · Dom · Nauka" Style="{StaticResource Hint}"/>
 
-                        <TextBlock Text="DUE DATE" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="TERMIN" Style="{StaticResource FieldLabel}"/>
                         <DatePicker SelectedDate="{Binding NewDueDate}" Margin="0,0,0,4"/>
-                        <TextBlock Text="Deadline affects priority score" Style="{StaticResource Hint}"/>
+                        <TextBlock Text="Termin wpływa na priorytet" Style="{StaticResource Hint}"/>
 
-                        <TextBlock Text="IMPORTANCE" Style="{StaticResource FieldLabel}"/>
+                        <TextBlock Text="WAŻNOŚĆ" Style="{StaticResource FieldLabel}"/>
                         <ComboBox ItemsSource="{Binding ImportanceLevels}"
                                   SelectedItem="{Binding NewImportance}"
                                   Margin="0,0,0,4"/>
@@ -913,12 +732,12 @@
 
                         <Rectangle Style="{StaticResource Divider}"/>
 
-                        <Button Content="＋  Add Task"
+                        <Button Content="＋  Dodaj zadanie"
                                 Command="{Binding AddTaskCommand}"
                                 Style="{StaticResource BtnPrimary}"
                                 Margin="0,0,0,10"/>
 
-                        <Button Content="↓  Export CSV"
+                        <Button Content="↓  Eksportuj CSV"
                                 Command="{Binding ExportCsvCommand}"
                                 Style="{StaticResource BtnGhost}"/>
 
@@ -926,7 +745,7 @@
                 </ScrollViewer>
             </Border>
 
-            <!-- ─── RIGHT PANEL: TASK LIST ──────────────────── -->
+            <!-- RIGHT PANEL -->
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -934,11 +753,9 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <Border Grid.Row="0"
-                        Background="{StaticResource PanelGrad}"
+                <Border Grid.Row="0" Background="{StaticResource PanelGrad}"
                         BorderBrush="{StaticResource BorderSubtle}"
-                        BorderThickness="1"
-                        CornerRadius="14">
+                        BorderThickness="1" CornerRadius="14">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="24" ShadowDepth="0" Color="#000000" Opacity="0.4"/>
                     </Border.Effect>
@@ -948,8 +765,7 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <Border Grid.Row="0"
-                                Padding="16,14"
+                        <Border Grid.Row="0" Padding="16,14"
                                 BorderBrush="{StaticResource BorderSubtle}"
                                 BorderThickness="0,0,0,1">
                             <Grid>
@@ -958,25 +774,22 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="Task Board"
+                                    <TextBlock Text="Lista Zadań"
                                                Foreground="{StaticResource TextPrimary}"
                                                FontSize="14" FontWeight="SemiBold"/>
-                                    <TextBlock Text="Select a row to interact"
+                                    <TextBlock Text="Zaznacz wiersz aby wykonać akcję"
                                                Style="{StaticResource TxtCaption}"
                                                FontSize="10" Margin="0,2,0,0"/>
                                 </StackPanel>
-                                <Border Grid.Column="1"
-                                        Background="#1A1F40"
+                                <Border Grid.Column="1" Background="#1A1F40"
                                         BorderBrush="{StaticResource AccentViolet}"
-                                        BorderThickness="1"
-                                        CornerRadius="12"
-                                        Padding="10,4"
-                                        VerticalAlignment="Center">
+                                        BorderThickness="1" CornerRadius="12"
+                                        Padding="10,4" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="{Binding Tasks.Count}"
                                                    Foreground="{StaticResource AccentViolet}"
                                                    FontSize="12" FontWeight="Bold"/>
-                                        <TextBlock Text=" tasks"
+                                        <TextBlock Text=" zadań"
                                                    Foreground="{StaticResource TextSecond}"
                                                    FontSize="12"/>
                                     </StackPanel>
@@ -992,17 +805,17 @@
                                   Padding="0,0,0,8">
                             <ListView.View>
                                 <GridView>
-                                    <GridViewColumn Header="TITLE"      Width="195"
+                                    <GridViewColumn Header="TYTUŁ"    Width="200"
                                                     DisplayMemberBinding="{Binding Title}"/>
-                                    <GridViewColumn Header="CATEGORY"   Width="115"
+                                    <GridViewColumn Header="KATEGORIA" Width="130"
                                                     DisplayMemberBinding="{Binding Category}"/>
-                                    <GridViewColumn Header="DUE DATE"   Width="105"
+                                    <GridViewColumn Header="TERMIN"   Width="105"
                                                     DisplayMemberBinding="{Binding DueDate, StringFormat={}{0:dd.MM.yyyy}}"/>
-                                    <GridViewColumn Header="IMPORTANCE" Width="100"
+                                    <GridViewColumn Header="WAŻNOŚĆ"  Width="100"
                                                     DisplayMemberBinding="{Binding Importance}"/>
-                                    <GridViewColumn Header="STATUS"     Width="95"
-                                                    DisplayMemberBinding="{Binding Status}"/>
-                                    <GridViewColumn Header="SCORE"      Width="75"
+                                    <GridViewColumn Header="STATUS"   Width="95"
+                                                    DisplayMemberBinding="{Binding StatusLabel}"/>
+                                    <GridViewColumn Header="WYNIK"    Width="75"
                                                     DisplayMemberBinding="{Binding PriorityScore}"/>
                                 </GridView>
                             </ListView.View>
@@ -1010,12 +823,9 @@
                     </Grid>
                 </Border>
 
-                <Border Grid.Row="2"
-                        Background="{StaticResource PanelGrad}"
+                <Border Grid.Row="2" Background="{StaticResource PanelGrad}"
                         BorderBrush="{StaticResource BorderSubtle}"
-                        BorderThickness="1"
-                        CornerRadius="14"
-                        Padding="18,16">
+                        BorderThickness="1" CornerRadius="14" Padding="18,16">
                     <Border.Effect>
                         <DropShadowEffect BlurRadius="24" ShadowDepth="0" Color="#000000" Opacity="0.4"/>
                     </Border.Effect>
@@ -1025,14 +835,10 @@
                             <ColumnDefinition Width="14"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-
-                        <Button Grid.Column="0"
-                                Content="✓   Toggle Complete"
+                        <Button Grid.Column="0" Content="✓   Przełącz ukończenie"
                                 Command="{Binding ToggleDoneCommand}"
                                 Style="{StaticResource BtnBlue}"/>
-
-                        <Button Grid.Column="2"
-                                Content="✕   Delete Task"
+                        <Button Grid.Column="2" Content="✕   Usuń zadanie"
                                 Command="{Binding DeleteTaskCommand}"
                                 Style="{StaticResource BtnRed}"/>
                     </Grid>
